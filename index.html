@@ -13,8 +13,10 @@
   <iframe id="app" title="Manajemen Donasi" allow="clipboard-write"></iframe>
   <script>
     const APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbwhipi8aFCVzWnv-iNsFzuvqrYXcGAR670Ehdg6pHrp7wcmadxzpkujyL5jqOqLvp8JUw/exec';
-    // ?t=... diteruskan supaya link publik tiap tenant tetap bekerja
-    document.getElementById('app').src = APPS_SCRIPT + location.search;
+    // domain.com/nama-lembaga  atau  domain.com/?t=KODE
+    const nama = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    document.getElementById('app').src = APPS_SCRIPT +
+      (/^[a-z0-9-]{3,30}$/.test(nama) ? '?t=' + nama : location.search);
   </script>
 </body>
 </html>
